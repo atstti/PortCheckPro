@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="session" content="__SESSION__">
+<title>PortCheck Pro · 回線診断</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script></head>
+<body>
+<header><div class="bar"><strong><i aria-hidden="true"></i>PortCheck Pro</strong><button id="quit">アプリを終了</button></div></header>
+<main>
+<h1>回線診断</h1>
+<section>
+<form id="test" autocomplete="off">
+<fieldset id="controls">
+<div class="tabs"><label><input type="radio" name="mode" value="remote" checked><span>応答サーバーと通信</span></label>
+<label><input type="radio" name="mode" value="self"><span>このPCで動作確認</span></label></div>
+<div id="remote">
+<div class="fields">
+<label>サーバーのIPv4<input type="text" id="host" placeholder="例 192.168.1.20" maxlength="15"></label>
+<label>ポート番号<input type="text" id="ports" value="9000" maxlength="90"></label>
+<label>通信方式<select id="proto"><option value="both">TCP + UDP</option><option>UDP</option><option>TCP</option></select></label>
+</div>
+<label id="keyrow">UDPテスト鍵<input type="password" id="key" maxlength="256" autocomplete="off" placeholder="サーバー起動時に表示された鍵"></label>
+<p>管理するサーバーで待ち受け中のポートを指定してください。複数指定はカンマ区切りで最大12個です。</p>
+</div>
+<p id="local" hidden>このPC内に一時的な応答サーバーを起動します。インターネット回線は測定しません。</p>
+</fieldset>
+<div class="line"><button id="start" class="primary">診断を開始</button><button type="button" id="stop" hidden>診断を停止</button><span role="alert" id="error"></span></div>
+</form>
+</section>
+<section>
+<div class="line"><h2>診断結果</h2><button id="save" disabled>CSVを保存</button></div>
+<p id="status" aria-live="polite">診断を開始すると、ポートごとの結果が表示されます。</p>
+<progress id="progress" value="0" max="1" hidden></progress>
+<div id="output" hidden>
+<div class="scroll"><table><thead><tr><th>方式</th><th>ポート</th><th>判定</th><th>時間 (ms)</th><th>詳細</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>TCPは接続確立、UDPは認証済み応答までの時間です。応答がない場合は、閉鎖と断定できません。</p>
+</div></section>
+</main>
+</body></html>
